@@ -55,6 +55,16 @@ def play_note_non_blocking(note_name):
     else:
         pwm.duty_u16(0)
 
+def read_voltage(adc):
+    value = adc.read_u16()
+    voltage = (value / ADC_RES) * VREF
+    return round(voltage, 3)
+
+def read_lux(adc):
+    lux = adc_lux.read_u16() * VREF / ADC_RES
+    percent_lux = max(0, min(100, (lux - 2.11) / (2.88 - 2.11) * 100))
+    return round(percent_lux, 2)
+
 print("BLE 제어 대기 중...")
 uart_ble.write("BLE Connected\n")
 
@@ -67,12 +77,11 @@ while True:
             print("수신:", data)
             
             if data == '>V1':
-                v = adc_voltage.read_u16()
+                v = read_voltage(adc_voltage)
                 print("전압:", v)
                 uart_ble.write(f"V: {v:.3f}V\n")
             elif data == '>L1':
-                lux = adc_lux.read_u16() * VREF / ADC_RES
-                p = max(0, min(100, (lux - 2.11) / (2.88 - 2.11) * 100))
+                p = read_lux(adc_lux)
                 print("조도:", p)
                 uart_ble.write(f"L: {lux:6.2f}%\n")
             elif data == '>B1':

@@ -75,10 +75,22 @@ while True:
                 p = max(0, min(100, (lux - 2.11) / (2.88 - 2.11) * 100))
                 print("조도:", p)
                 uart_ble.write(f"L: {lux:6.2f}%\n")
-            elif data == '>B1': buzzer_pin.value(1)
-            elif data == '>B0': buzzer_pin.value(0)
-            elif data == '>R1': relay.value(1)
-            elif data == '>R0': relay.value(0)
+            elif data == '>B1':
+                buzzer.value(1)
+                uart_ble.write("버져 ON\n")
+                print("버져 on")
+            elif data == '>B0':
+                buzzer.value(0)
+                uart_ble.write("버져 OFF\n")
+                print("버져 off")
+            elif data == '>R1':
+                relay.value(1)
+                uart_ble.write("릴레이 ON\n")
+                print("릴레이 on")
+            elif data == '>R0':
+                relay.value(0)
+                uart_ble.write("릴레이 OFF\n")
+                print("릴레이 off")
             
             # 멜로디 제어 (즉시 전환 핵심)
             elif data == '>M11':

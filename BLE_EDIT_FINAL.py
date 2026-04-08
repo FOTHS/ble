@@ -67,9 +67,9 @@ while True:
             print("수신:", data)
             
             if data == '>V1':
-                v = (adc_voltage.read_u16() / ADC_RES) * VREF
+                v = adc_voltage.read_u16()
                 print("전압:", v)
-                uart_ble.write(f"V: {v:.2f}V\n")
+                uart_ble.write(f"V: {v:.3f}V\n")
             elif data == '>L1':
                 lux = adc_lux.read_u16() * VREF / ADC_RES
                 p = max(0, min(100, (lux - 2.11) / (2.88 - 2.11) * 100))

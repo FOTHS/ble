@@ -20,8 +20,8 @@
       transition: 0.2s; /* 누를 때 부드러운 반응 */
     }
 
-    /* 3. 각 기능별 색상 설정 (가장 중요한 부분!) */
-    .btn-connect { background-color: #007bff; color: white; width: 80%; } /* 연결 버튼: 파란색 */
+    /* 3. 각 기능별 색상 설정 */
+    .btn-connect { background-color: #0082FC; color: white; width: 50%; } /* 연결 버튼: 파란색 */
     
     .btn-read { background-color: #6c757d; color: white; } /* 읽기 버튼: 회색 */
     
@@ -47,30 +47,34 @@
   </style>
 </head>
 <body>
-  <h2>📡 BLE 장치 제어</h2>
-  
-  <button class="btn-connect" onclick="connect()">🔗 BLE 연결하기</button>
+  <h2>BLE DEVICE CONTROL</h2>
+
+  <button class="btn-connect" onclick="connect()">BLE CONNECT</button>
   <hr>
 
   <div>
-    <button class="btn-read" onclick="send('>V1')">⚡ 전압 읽기</button>
-    <button class="btn-read" onclick="send('>L1')">💡 조도 읽기</button>
+    <button class="btn-read" onclick="send('>V1')">VOLTAGE READ</button>
+    <button class="btn-read" onclick="send('>L1')">LUX READ</button>
   </div>
 
   <div>
-    <strong>🔊 버저/릴레이:</strong><br>
-    <button class="btn-on" onclick="send('>B1')">버저 ON</button>
-    <button class="btn-off" onclick="send('>B0')">버저 OFF</button>
-    <button class="btn-on" onclick="send('>R1')">릴레이 ON</button>
-    <button class="btn-off" onclick="send('>R0')">릴레이 OFF</button>
+    <strong>BUZZER:</strong><br>
+    <button class="btn-on" onclick="send('>B1')">BUZZER ON</button>
+    <button class="btn-off" onclick="send('>B0')">BUZZER OFF</button>
   </div>
-
+  
   <div>
-    <strong>🎵 멜로디 제어:</strong><br>
-    <button class="btn-on" onclick="send('>M11')">MEL1 재생</button>
-    <button class="btn-off" onclick="send('>M10')">MEL1 중지</button>
-    <button class="btn-on" onclick="send('>M21')">MEL2 재생</button>
-    <button class="btn-off" onclick="send('>M20')">MEL2 중지</button>
+    <strong>RELAY:</strong><br>
+    <button class="btn-on" onclick="send('>R1')">RELAY ON</button>
+    <button class="btn-off" onclick="send('>R0')">RELAY OFF</button>
+  </div>
+  
+  <div>
+    <strong>MELODY:</strong><br>
+    <button class="btn-on" onclick="send('>M11')">MEL1 ON</button>
+    <button class="btn-off" onclick="send('>M10')">MEL1 OFF</button>
+    <button class="btn-on" onclick="send('>M21')">MEL2 ON</button>
+    <button class="btn-off" onclick="send('>M20')">MEL2 OFF</button>
   </div>
 
   <div id="log">장치 연결 대기 중...</div>

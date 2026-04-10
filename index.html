@@ -23,7 +23,7 @@
     /* 3. 각 기능별 색상 설정 */
     .btn-connect { background-color: #0082FC; color: white; } /* 연결 버튼: 파란색 */
     
-    .btn-read { background-color: #ffd700; color: white; } /* 읽기 버튼: 금색 */
+    .btn-read { background-color: #ffa500; color: white; } /* 읽기 버튼: 오렌지색 */
     
     .btn-on { background-color: #28a745; color: white; }   /* ON/실행: 초록색 */
     .btn-off { background-color: #dc3545; color: white; }  /* OFF/중지: 빨간색 */
@@ -31,19 +31,6 @@
     /* 버튼을 눌렀을 때의 효과 */
     button:active { transform: scale(0.95); box-shadow: none; }
 
-    /* 로그 창 디자인 */
-    #log {
-      margin-top: 20px;
-      white-space: pre-wrap;
-      background: #333;
-      color: #00ff00; /* 터미널 느낌의 녹색 글자 */
-      padding: 15px;
-      border-radius: 10px;
-      height: 200px;
-      overflow-y: auto;
-      text-align: left;
-      font-family: monospace;
-    }
   </style>
 </head>
 <body>
@@ -70,8 +57,6 @@
     <button class="btn-on" onclick="send('>M21')">MEL2 ON</button>
     <button class="btn-off" onclick="send('>M20')">MEL2 OFF</button>
   </div>
-
-  <div id="log">장치 연결 대기 중...</div>
 
   <script>
     let device, server, service, characteristic;
@@ -128,9 +113,7 @@
     }
 
     function log(msg) {
-      const logEl = document.getElementById('log');
-      logEl.textContent += msg + '\n';
-      logEl.scrollTop = logEl.scrollHeight;
+      console.log(msg);
     }
   </script>
 </body>

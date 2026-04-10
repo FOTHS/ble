@@ -58,9 +58,9 @@
   </style>
 </head>
 <body>
-  <h2>BLE 장치 제어</h2>
+  <h2>📡 BLE 장치 제어</h2>
 
-  <button id="connect-btn" class="btn-connect" onclick="connect()">BLE 연결</button>
+  <button id="connect-btn" class="btn-connect" onclick="connect()">🔗 BLE 연결</button>
 
   <div>
     <button id="read-btn" class="btn-read" onclick="send('>V1')">전압</button>
@@ -70,19 +70,13 @@
   <div>
     <button class="btn-on" onclick="send('>B1')">버저 ON</button>
     <button class="btn-off" onclick="send('>B0')">버저 OFF</button>
-  </div>
-
-  <div>
-    <button class="btn-on" onclick="send('>R1')">릴레이 ON</button>
-    <button class="btn-off" onclick="send('>R0')">릴레이 OFF</button>
-  </div>
   
-  <div>
+    <button class="btn-on" onclick="send('>R1')">릴레이 ON</button>
+    <button class="btn-off" onclick="send('>R0')">릴레이 OFF</button>  
+    
     <button class="btn-on" onclick="send('>M11')">MEL1 ON</button>
     <button class="btn-off" onclick="send('>M10')">MEL1 OFF</button>
-  </div>
-  
-  <div>
+    
     <button class="btn-on" onclick="send('>M21')">MEL2 ON</button>
     <button class="btn-off" onclick="send('>M20')">MEL2 OFF</button>
   </div>

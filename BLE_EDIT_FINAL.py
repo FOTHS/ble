@@ -109,9 +109,13 @@ while True:
                 uart_ble.write("멜로디1 ON\n")
                 print("멜로디1 on")
             elif data == '>M10':
-                if current_mode == 1: stop_melody()
-                uart_ble.write("멜로디1 OFF\n")
-                print("멜로디1 off")
+                if current_mode == 1: 
+                    stop_melody()
+                    uart_ble.write("멜로디1 OFF\n")
+                    print("멜로디1 off")
+                else:
+                    uart_ble.write("멜로디1이 재생되고 있지 않음\n")
+                    print("멜로디1이 재생되고 있지 않음")
             elif data == '>M21':
                 current_mode, note_index = 2, 0
                 last_tick = utime.ticks_ms()
@@ -119,10 +123,13 @@ while True:
                 uart_ble.write("멜로디2 ON\n")
                 print("멜로디2 on")
             elif data == '>M20':
-                if current_mode == 2: stop_melody()
-                uart_ble.write("멜로디2 OFF\n")
-                print("멜로디2 off")
-                
+                if current_mode == 2: 
+                    stop_melody()
+                    uart_ble.write("멜로디2 OFF\n")
+                    print("멜로디2 off")
+                else:
+                    uart_ble.write("멜로디2가 재생되고 있지 않음\n")
+                    print("멜로디2가 재생되고 있지 않음")
         except Exception as e:
             print("Error:", e)
 

@@ -27,8 +27,8 @@
       font-size: 18px;
     }
     #read-btn {
-      width: 65px;
-      height: 65px;
+      width: 70px;
+      height: 70px;
       border-radius: 50%
     }
 
@@ -41,6 +41,20 @@
     /* 버튼을 눌렀을 때의 효과 */
     button:active { transform: scale(0.95); box-shadow: none; }
 
+    /* 로그 창 디자인 */
+
+    #log {
+      margin-top: 20px;
+      white-space: pre-wrap;
+      background: #333;
+      color: #00ff00; /* 녹색 글자 */
+      padding: 15px;
+      border-radius: 10px;
+      height: 200px;
+      overflow-y: auto;
+      text-align: left;
+      font-family: monospace;
+    }
   </style>
 </head>
 <body>
@@ -128,7 +142,9 @@
     }
 
     function log(msg) {
-      console.log(msg);
+      const logEl = document.getElementById('log');
+      logEl.textContent += msg + '\n';
+      logEl.scrollTop = logEl.scrollHeight;
     }
   </script>
 </body>

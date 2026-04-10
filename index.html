@@ -26,6 +26,11 @@
       border-radius: 50px;
       font-size: 18px;
     }
+    #read-btn {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%
+    }
 
     /* 각 기능별 색상 설정 */
     .btn-connect { background-color: #0082FC; color: white; } /* 연결 버튼: 파란색 */
@@ -45,8 +50,8 @@
   <hr>
 
   <div>
-    <button class="btn-read" onclick="send('>V1')">전압 읽기</button>
-    <button class="btn-read" onclick="send('>L1')">조도 읽기</button>
+    <button id="read-btn" class="btn-read" onclick="send('>V1')">전압</button>
+    <button id="read-btn" class="btn-read" onclick="send('>L1')">조도</button>
   </div>
 
   <div>

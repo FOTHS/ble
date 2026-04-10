@@ -21,9 +21,9 @@
     }
 
     /* 3. 각 기능별 색상 설정 */
-    .btn-connect { background-color: #0082FC; color: white; width: 50%; } /* 연결 버튼: 파란색 */
+    .btn-connect { background-color: #0082FC; color: white; } /* 연결 버튼: 파란색 */
     
-    .btn-read { background-color: #6c757d; color: white; } /* 읽기 버튼: 회색 */
+    .btn-read { background-color: #ffd700; color: white; } /* 읽기 버튼: 금색 */
     
     .btn-on { background-color: #28a745; color: white; }   /* ON/실행: 초록색 */
     .btn-off { background-color: #dc3545; color: white; }  /* OFF/중지: 빨간색 */
@@ -47,7 +47,7 @@
   </style>
 </head>
 <body>
-  <h2>BLE DEVICE CONTROL</h2>
+  <h2>BLE CONTROL</h2>
 
   <button class="btn-connect" onclick="connect()">BLE CONNECT</button>
   <hr>
@@ -58,19 +58,13 @@
   </div>
 
   <div>
-    <strong>BUZZER:</strong><br>
     <button class="btn-on" onclick="send('>B1')">BUZZER ON</button>
     <button class="btn-off" onclick="send('>B0')">BUZZER OFF</button>
-  </div>
-  
-  <div>
-    <strong>RELAY:</strong><br>
     <button class="btn-on" onclick="send('>R1')">RELAY ON</button>
     <button class="btn-off" onclick="send('>R0')">RELAY OFF</button>
   </div>
   
   <div>
-    <strong>MELODY:</strong><br>
     <button class="btn-on" onclick="send('>M11')">MEL1 ON</button>
     <button class="btn-off" onclick="send('>M10')">MEL1 OFF</button>
     <button class="btn-on" onclick="send('>M21')">MEL2 ON</button>
